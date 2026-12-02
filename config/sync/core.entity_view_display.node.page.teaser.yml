@@ -32,3 +32,4 @@ content:
 hidden:
   field_chapo: true
   field_contenu: true
+  langcode: true

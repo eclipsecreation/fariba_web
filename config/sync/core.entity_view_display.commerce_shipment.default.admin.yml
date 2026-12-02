@@ -25,11 +25,11 @@ content:
     region: content
   shipping_method:
     type: commerce_shipping_method
-    weight: 1
     label: inline
-    region: content
     settings: {  }
     third_party_settings: {  }
+    weight: 1
+    region: content
   shipping_profile:
     type: entity_reference_revisions_entity_view
     label: hidden
@@ -41,11 +41,11 @@ content:
     region: content
   tracking_code:
     type: commerce_tracking_link
-    weight: 3
     label: inline
-    region: content
     settings: {  }
     third_party_settings: {  }
+    weight: 3
+    region: content
 hidden:
   items: true
   original_amount: true

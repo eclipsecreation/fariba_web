@@ -97,5 +97,6 @@ content:
 hidden:
   created: true
   field_taux_tva: true
+  langcode: true
   stores: true
   uid: true
