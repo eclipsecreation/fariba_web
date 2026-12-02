@@ -1,5 +1,5 @@
 uuid: a904b834-d91d-481e-8fb5-0bfe1fb47200
-langcode: en
+langcode: fr
 status: true
 dependencies:
   config:
@@ -21,6 +21,10 @@ default_value: {  }
 default_value_callback: ''
 settings:
   available_countries: {  }
+  langcode_override: ''
+  field_overrides:
+    addressLine3:
+      override: hidden
   fields:
     administrativeArea: administrativeArea
     locality: locality
@@ -33,8 +37,4 @@ settings:
     givenName: givenName
     additionalName: additionalName
     familyName: familyName
-  langcode_override: ''
-  field_overrides:
-    addressLine3:
-      override: hidden
 field_type: address
