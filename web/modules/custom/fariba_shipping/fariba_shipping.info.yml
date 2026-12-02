@@ -1,0 +1,7 @@
+name: 'Fariba Shipping'
+type: module
+description: "Méthodes d'expédition personnalisées pour la boutique Fariba (Colissimo au poids)."
+package: Fariba
+core_version_requirement: ^10 || ^11
+dependencies:
+  - commerce_shipping:commerce_shipping

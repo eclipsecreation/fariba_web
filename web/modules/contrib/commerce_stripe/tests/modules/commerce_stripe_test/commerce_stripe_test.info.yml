@@ -1,0 +1,11 @@
+name: Commerce Stripe Test
+type: module
+description: Testing module for Commerce Stripe
+package: Testing
+dependencies:
+  - commerce_stripe:commerce_stripe
+
+# Information added by Drupal.org packaging script on 2026-10-28
+version: '2.2.3'
+project: 'commerce_stripe'
+datestamp: 1793201942

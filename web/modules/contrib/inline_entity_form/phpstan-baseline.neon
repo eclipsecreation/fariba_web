@@ -1,0 +1,7 @@
+parameters:
+	ignoreErrors:
+		-
+			# Only reported on Drupal 10, where these attribute classes don't exist.
+			# PHP ignores unknown attributes at runtime.
+			message: "#^Attribute class PHPUnit\\\\Framework\\\\Attributes\\\\\\w+ does not exist\\.$#"
+			reportUnmatched: false

@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Provides workflow functionality.
+ */
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\state_machine\Hook\StateMachineHooks;
+use Drupal\field\FieldStorageConfigInterface;
+
+/**
+ * Implements hook_field_widget_info_alter().
+ */
+#[LegacyHook]
+function state_machine_field_widget_info_alter(array &$info) {
+  \Drupal::service(StateMachineHooks::class)->fieldWidgetInfoAlter($info);
+}
+
+/**
+ * Implements hook_field_formatter_info_alter().
+ */
+#[LegacyHook]
+function state_machine_field_formatter_info_alter(array &$info) {
+  \Drupal::service(StateMachineHooks::class)->fieldFormatterInfoAlter($info);
+}
+
+/**
+ * Implements hook_entity_type_alter().
+ */
+#[LegacyHook]
+function state_machine_entity_type_alter(array &$entity_types) {
+  \Drupal::service(StateMachineHooks::class)->entityTypeAlter($entity_types);
+}
+
+/**
+ * Implements hook_field_views_data().
+ *
+ * Views integration for state fields.
+ */
+#[LegacyHook]
+function state_machine_field_views_data(FieldStorageConfigInterface $field) {
+  return \Drupal::service(StateMachineHooks::class)->fieldViewsData($field);
+}

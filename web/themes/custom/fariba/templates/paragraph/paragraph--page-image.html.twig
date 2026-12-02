@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Paragraphe Image (repris de politikopeyi, adapté Fariba).
+ */
+#}
+<figure{{ attributes.addClass('fariba-image') }}>
+  {% if (content.field_categorie and not paragraph.field_categorie.isEmpty) or (content.field_titre and not paragraph.field_titre.isEmpty) %}
+    <figcaption class="fariba-image__caption">
+      {% if content.field_categorie and not paragraph.field_categorie.isEmpty %}
+        <div class="fariba-paragraph-category fariba-paragraph-category--image">{{ content.field_categorie }}</div>
+      {% endif %}
+      {% if content.field_titre and not paragraph.field_titre.isEmpty %}
+        <h2 class="fariba-image__title">{{ content.field_titre }}</h2>
+      {% endif %}
+    </figcaption>
+  {% endif %}
+  {{ content.field_image }}
+</figure>

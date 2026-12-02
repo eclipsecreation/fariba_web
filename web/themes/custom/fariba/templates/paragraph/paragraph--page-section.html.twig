@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Paragraphe Section (repris de politikopeyi, adapté Fariba).
+ */
+#}
+<article{{ attributes.addClass('fariba-section', paragraph.field_image.isEmpty ? 'fariba-section--without-image' : 'fariba-section--with-image') }}>
+  <div class="fariba-section__body">
+    {% if content.field_categorie and not paragraph.field_categorie.isEmpty %}
+      <div class="fariba-paragraph-category fariba-paragraph-category--section">{{ content.field_categorie }}</div>
+    {% endif %}
+    {% if content.field_titre and not paragraph.field_titre.isEmpty %}
+      <h2 class="fariba-section__title">{{ content.field_titre }}</h2>
+    {% endif %}
+    {% if content.field_image and not paragraph.field_image.isEmpty %}
+      <div class="fariba-section__media">{{ content.field_image }}</div>
+    {% endif %}
+    {% if content.field_audio %}
+      <div class="fariba-section__audio">{{ content.field_audio }}</div>
+    {% endif %}
+    {% if content.field_texte %}
+      <div class="fariba-section__text">{{ content.field_texte }}</div>
+    {% endif %}
+    {% if content.field_lien %}
+      <div class="fariba-section__action">{{ content.field_lien }}</div>
+    {% endif %}
+  </div>
+</article>

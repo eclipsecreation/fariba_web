@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Paragraphe Section multiple (repris de politikopeyi, adapté Fariba).
+ */
+#}
+<section{{ attributes.addClass('fariba-multiple-section') }}>
+  {% if content.field_categorie and not paragraph.field_categorie.isEmpty %}
+    <div class="fariba-multiple-section__category">
+      <div class="fariba-paragraph-category fariba-paragraph-category--section">{{ content.field_categorie }}</div>
+    </div>
+  {% endif %}
+  {{ content.field_sous_sections }}
+</section>

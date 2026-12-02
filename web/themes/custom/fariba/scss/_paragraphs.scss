@@ -1,0 +1,273 @@
+// ---------------------------------------------------------------------------
+// Paragraphes éditoriaux du type de contenu Page.
+// Structure reprise du site politikopeyi.com, adaptée aux couleurs Fariba :
+// vert #2e7d32, jaune #ffc20e, rouge #e03a3e.
+// ---------------------------------------------------------------------------
+
+:root {
+  --fariba-vert: #{$fariba-vert};
+  --fariba-vert-fonce: #{darken($fariba-vert, 10%)};
+  --fariba-jaune: #{$fariba-jaune};
+  --fariba-rouge: #{$fariba-rouge};
+  --fariba-ink: #2a3429;
+  --fariba-paper: #f7f8f3;
+  --fariba-line: rgba(11, 13, 11, 0.14);
+  --fariba-surface: #fff;
+  --fariba-card-padding: 1.5rem;
+}
+
+// Chapo (introduction) des pages.
+.node--type-page .field--name-field-chapo {
+  border-left: 4px solid var(--fariba-rouge);
+  font-size: 1.18rem;
+  line-height: 1.7;
+  margin: 0 0 3rem;
+  max-width: 56rem;
+  padding-left: 1.25rem;
+}
+
+// Espacement entre paragraphes.
+.field--name-field-contenu > .field__item + .field__item {
+  margin-top: 2.5rem;
+}
+
+// Section.
+.fariba-section {
+  background: var(--fariba-paper);
+  border: 1px solid var(--fariba-line);
+  border-left: 4px solid var(--fariba-vert);
+}
+
+.fariba-section__media img,
+.fariba-image img {
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.fariba-section__body {
+  padding: var(--fariba-card-padding);
+}
+
+.fariba-section__body :is(.fariba-section__media, .fariba-subsection__media) {
+  margin-bottom: 1rem;
+}
+
+// Pastille de catégorie.
+.fariba-paragraph-category {
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 0.3rem 0.65rem;
+  text-transform: uppercase;
+}
+
+.fariba-paragraph-category--section {
+  background: #e8f4ec;
+  color: var(--fariba-vert-fonce);
+}
+
+.fariba-paragraph-category--image {
+  background: #fff3cd;
+  color: #7a5c00;
+}
+
+// Titres.
+.fariba-section__title,
+.fariba-subsection__title,
+.fariba-image__title {
+  color: var(--fariba-ink);
+  font-size: 2rem;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      color: var(--fariba-vert-fonce);
+    }
+  }
+}
+
+.fariba-image__title {
+  margin-bottom: 0;
+}
+
+.fariba-section__text {
+  line-height: 1.7;
+}
+
+// Bouton d'action (lien externe).
+.fariba-section__action {
+  margin-top: 1.5rem;
+
+  a {
+    background: var(--fariba-vert);
+    border-radius: 6px;
+    color: #fff;
+    display: inline-block;
+    font-weight: 700;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      background: var(--fariba-rouge);
+      color: #fff;
+    }
+  }
+}
+
+// Section multiple : séparateur entre sous-sections.
+.fariba-multiple-section {
+  background: var(--fariba-paper);
+  border: 1px solid var(--fariba-line);
+  border-left: 4px solid var(--fariba-jaune);
+}
+
+.fariba-multiple-section__category {
+  padding: var(--fariba-card-padding) var(--fariba-card-padding) 0;
+}
+
+.fariba-multiple-section .field--name-field-sous-sections > .field__item + .field__item::before {
+  background: var(--fariba-line);
+  content: '';
+  display: block;
+  height: 1px;
+  margin: 0 var(--fariba-card-padding) var(--fariba-card-padding);
+}
+
+.fariba-subsection__media img {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+// Citation.
+.fariba-quote {
+  border: 1px solid var(--fariba-line);
+  border-left: 4px solid var(--fariba-jaune);
+  margin: 0;
+  padding: 2rem var(--fariba-card-padding);
+  text-align: left;
+}
+
+.fariba-quote__image {
+  margin-bottom: 1.25rem;
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.fariba-quote__mark {
+  color: var(--fariba-jaune);
+  font-size: 4.5rem;
+  line-height: 0.8;
+  margin: 0.5rem 0 0;
+}
+
+.fariba-quote__text {
+  background: none;
+  border: 0;
+  font-size: 1.375rem;
+  line-height: 1.55;
+  margin: 0 auto 0 0;
+  max-width: 44rem;
+  padding: 0;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.fariba-quote__author {
+  color: var(--fariba-vert-fonce);
+  font-size: 0.875rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  overflow-wrap: anywhere;
+}
+
+// Image légendée.
+.fariba-image {
+  margin: 0;
+}
+
+.fariba-image__caption {
+  background: var(--fariba-surface);
+  border: 1px solid var(--fariba-line);
+  border-bottom: 0;
+  padding: var(--fariba-card-padding);
+}
+
+// Article mis en avant.
+.fariba-article--newsletter {
+  background: var(--fariba-surface);
+  border: 1px solid var(--fariba-line);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(11, 13, 11, 0.06);
+  overflow: hidden;
+}
+
+.fariba-article__body {
+  padding: var(--fariba-card-padding);
+
+  h2 {
+    color: var(--fariba-ink);
+    font-size: 2rem;
+    line-height: 1.15;
+    margin: 0 0 1rem;
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover,
+      &:focus {
+        color: var(--fariba-vert-fonce);
+      }
+    }
+  }
+
+  img {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .node__links a {
+    background: var(--fariba-rouge);
+    border-radius: 6px;
+    color: #fff;
+    display: inline-block;
+    font-weight: 700;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+      background: var(--fariba-ink);
+      color: #fff;
+    }
+  }
+
+  .node__links .links {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+  }
+}

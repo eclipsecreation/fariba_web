@@ -1,0 +1,21 @@
+// Bootstrap variables (overrides).
+$legend-font-size: 1rem;
+$table-cell-padding-x: .75rem;
+
+// Couleurs de la marque Fariba (logo "Saveur Caraïbes").
+$fariba-vert: #2e7d32;
+$fariba-jaune: #ffc20e;
+$fariba-rouge: #e03a3e;
+
+$primary: $fariba-vert;
+$secondary: $fariba-jaune;
+$success: $fariba-vert;
+$warning: $fariba-jaune;
+$danger: $fariba-rouge;
+
+$link-color: $fariba-vert;
+$link-hover-color: darken($fariba-vert, 10%);
+
+$navbar-light-active-color: $fariba-vert;
+$component-active-bg: $fariba-vert;
+

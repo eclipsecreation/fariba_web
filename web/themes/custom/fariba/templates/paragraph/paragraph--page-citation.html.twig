@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Paragraphe Citation (repris de politikopeyi, adapté Fariba).
+ */
+#}
+<figure{{ attributes.addClass('fariba-quote') }}>
+  {% if content.field_categorie and not paragraph.field_categorie.isEmpty %}
+    <div class="fariba-paragraph-category fariba-paragraph-category--section">{{ content.field_categorie }}</div>
+  {% endif %}
+  {% if content.field_image and not paragraph.field_image.isEmpty %}
+    <div class="fariba-quote__image">{{ content.field_image }}</div>
+  {% endif %}
+  <div class="fariba-quote__mark" aria-hidden="true">&#8220;</div>
+  <blockquote class="fariba-quote__text">{{ content.field_texte }}</blockquote>
+  {% if content.field_auteur_citation and not paragraph.field_auteur_citation.isEmpty %}
+    <figcaption class="fariba-quote__author">{{ content.field_auteur_citation }}</figcaption>
+  {% endif %}
+</figure>

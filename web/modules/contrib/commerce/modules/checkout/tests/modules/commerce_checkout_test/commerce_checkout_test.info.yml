@@ -1,0 +1,11 @@
+name: Commerce Checkout Test
+type: module
+description: Contains various non-specific things needed in tests.
+package: Testing
+dependencies:
+  - commerce:commerce_checkout
+
+# Information added by Drupal.org packaging script on 2026-11-03
+version: '3.3.14'
+project: 'commerce'
+datestamp: 1793716226

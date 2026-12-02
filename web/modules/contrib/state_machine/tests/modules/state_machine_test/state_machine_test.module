@@ -1,0 +1,35 @@
+<?php
+
+/**
+ * @file
+ * Test module for State Machine.
+ */
+
+use Drupal\Core\Field\FieldDefinitionInterface;
+use Drupal\Core\Field\FieldItemListInterface;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\Core\Session\AccountInterface;
+use Drupal\state_machine_test\Hook\StateMachineTestHooks;
+
+/**
+ * Implements hook_entity_type_build().
+ */
+#[LegacyHook]
+function state_machine_test_entity_type_build(array &$entity_types) {
+  \Drupal::service(StateMachineTestHooks::class)->entityTypeBuild($entity_types);
+}
+
+/**
+ * Workflow callback for the "Second" bundle of entity_test_with_bundle.
+ */
+function state_machine_test_workflow_callback() {
+  return 'validation';
+}
+
+/**
+ * Implements hook_entity_field_access().
+ */
+#[LegacyHook]
+function state_machine_test_entity_field_access($operation, FieldDefinitionInterface $field_definition, AccountInterface $account, ?FieldItemListInterface $items = NULL) {
+  return \Drupal::service(StateMachineTestHooks::class)->entityFieldAccess($operation, $field_definition, $account, $items);
+}

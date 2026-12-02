@@ -1,0 +1,8 @@
+name: 'Fariba Tax'
+type: module
+description: "Résolution du taux de TVA DOM (2,1 % / 8,5 %) selon le champ 'Taux de TVA' du produit."
+package: Fariba
+core_version_requirement: ^10 || ^11
+dependencies:
+  - commerce_tax:commerce_tax
+  - commerce_product:commerce_product

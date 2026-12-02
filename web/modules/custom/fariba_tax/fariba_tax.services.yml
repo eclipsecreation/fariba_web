@@ -1,0 +1,5 @@
+services:
+  fariba_tax.taux_produit_resolver:
+    class: Drupal\fariba_tax\Resolver\ProduitTaxRateResolver
+    tags:
+      - { name: commerce_tax.tax_rate_resolver, priority: 100 }

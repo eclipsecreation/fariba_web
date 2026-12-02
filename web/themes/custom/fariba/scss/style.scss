@@ -1,0 +1,61 @@
+// Sub theme styling.
+@import 'variables_drupal';
+
+// Bootstrap overridden variables.
+// @see https://getbootstrap.com/docs/5.2/customize/sass/#variable-defaults.
+@import 'variables_bootstrap';
+
+// Include bootstrap.
+@import '../../../contrib/bootstrap5/scss/style';
+
+// ---------------------------------------------------------------------------
+// Styles spécifiques Fariba.
+// ---------------------------------------------------------------------------
+
+// Logo dans la barre de navigation : taille gérée par
+// $navbar-brand-image-height(-lg) dans _variables_drupal.scss.
+
+// Barre de navigation : fond blanc, liseré jaune marque.
+.navbar {
+  background-color: #fff;
+  border-bottom: 4px solid $fariba-jaune;
+}
+
+.navbar .nav-link {
+  font-weight: 600;
+  color: $fariba-vert;
+
+  &:hover,
+  &:focus,
+  &.active {
+    color: darken($fariba-vert, 10%);
+  }
+}
+
+// Pied de page aux couleurs de la marque.
+footer.site-footer,
+.site-footer {
+  background-color: $fariba-vert;
+  color: #fff;
+  margin-top: 3rem;
+  padding: 2rem 0;
+
+  a {
+    color: $fariba-jaune;
+
+    &:hover {
+      color: lighten($fariba-jaune, 15%);
+    }
+  }
+}
+
+// Boutons "ajouter au panier" et actions commerce.
+.button--primary,
+.form-submit {
+  @extend .btn;
+  @extend .btn-primary;
+}
+
+// Paragraphes éditoriaux (structure reprise de politikopeyi, couleurs Fariba).
+@import 'paragraphs';
+

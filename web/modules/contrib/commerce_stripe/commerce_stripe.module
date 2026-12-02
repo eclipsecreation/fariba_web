@@ -1,0 +1,256 @@
+<?php
+
+/**
+ * @file
+ * Provides Commerce integration for Stripe Payments.
+ */
+
+use Drupal\commerce_payment\Entity\PaymentGateway;
+use Drupal\commerce_payment\Entity\PaymentGatewayInterface;
+use Drupal\commerce_stripe\Plugin\Commerce\PaymentGateway\StripePaymentElementInterface;
+use Drupal\commerce_stripe\PluginForm\Stripe\PaymentMethodAddForm;
+use Drupal\commerce_stripe\StripeHelper;
+use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Link;
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ */
+function commerce_stripe_form_commerce_checkout_flow_alter(array &$form, FormStateInterface $form_state) {
+  // Add a "data-stripe" attributes to any email fields found, to allow
+  // javascript to collect customer email information for Stripe.
+  if (isset($form['contact_information']['email'])) {
+    $form['contact_information']['email']['#attributes']['data-stripe'] = 'email';
+  }
+  // Also add an after-build callback to add "data-stripe" attributes to
+  // shipping profile fields to use shipping address information, if present.
+  if (isset($form['shipping_information']['shipping_profile'])) {
+    $form['shipping_information']['shipping_profile']['#after_build'][] = [
+      PaymentMethodAddForm::class,
+      'addAddressAttributes',
+    ];
+  }
+  // Customize the label for the Stripe Payment Element payment method.
+  if (isset($form['payment_information']['payment_method'], $form['payment_information']['#payment_options'])) {
+    /** @var \Drupal\commerce_payment\PaymentOption $payment_option */
+    foreach ($form['payment_information']['#payment_options'] as $key => $payment_option) {
+      if (!$payment_option->getPaymentMethodId()) {
+        /** @var \Drupal\commerce_payment\Entity\PaymentGatewayInterface $payment_gateway */
+        $payment_gateway = PaymentGateway::load($payment_option->getPaymentGatewayId());
+        $plugin = $payment_gateway->getPlugin();
+        if ($plugin instanceof StripePaymentElementInterface) {
+          $display_label = $plugin->getCheckoutDisplayLabel();
+          if (!empty($display_label)) {
+            $form['#attached']['library'][] = 'commerce_stripe/credit_card_icons';
+            $form['payment_information']['payment_method']['#options'][$key] = $display_label;
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function commerce_stripe_theme() {
+  return [
+    'commerce_stripe_credit_card_logos' => [
+      'variables' => [
+        'credit_cards' => [],
+      ],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_library_info_build().
+ */
+function commerce_stripe_library_info_build() {
+  $libraries = [];
+  $stripe_src = 'https://js.stripe.com/v3/';
+  $stripe_config = Drupal::service('config.factory')->getEditable('commerce_stripe.settings');
+
+  $user_fraud_signals = $stripe_config->get('collect_user_fraud_signals') ?? TRUE;
+  if (!$user_fraud_signals) {
+    $stripe_src .= '?advancedFraudSignals=false';
+  }
+
+  $libraries['stripe'] = [
+    'version' => '3',
+    'js' => [
+      $stripe_src => [
+        'type' => 'external',
+        'minified' => TRUE,
+        'attributes' => [
+          'defer' => 'defer',
+        ],
+      ],
+    ],
+  ];
+
+  return $libraries;
+}
+
+/**
+ * Implements hook_library_info_alter().
+ */
+function commerce_stripe_library_info_alter(array &$libraries, $module) {
+  if ($module === 'commerce_stripe' && isset($libraries['messages'])) {
+    // Adds a dependency on the payment_messages library only if it is defined.
+    if (Drupal::service('library.discovery')->getLibraryByName('commerce_payment', 'payment_messages')) {
+      $libraries['messages']['dependencies'][] = 'commerce_payment/payment_messages';
+    }
+  }
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function commerce_stripe_page_attachments(array &$page) {
+  // Adds Stripe.js to all pages except admin and ajax requests.
+  $is_admin_route = Drupal::service('router.admin_context')->isAdminRoute();
+  if (!$is_admin_route && !Drupal::request()->isXmlHttpRequest()) {
+    $stripe_config = Drupal::service('config.factory')->get('commerce_stripe.settings');
+    $load_on_every_page = $stripe_config->get('load_on_every_page') ?? FALSE;
+    if ($load_on_every_page) {
+      $page['#attached']['library'][] = 'commerce_stripe/stripe';
+    }
+  }
+}
+
+/**
+ * Implements hook_preprocess_views_view_field().
+ */
+function commerce_stripe_preprocess_views_view_field(&$variables) {
+  // Link a Stripe payment's Remote ID in the order payments tab to the related
+  // payment in the Stripe dashboard.
+  if ($variables['view']->id() === 'commerce_order_payments' && $variables['field']->field === 'remote_id') {
+    if (!Drupal::currentUser()->hasPermission('view stripe dashboard links')) {
+      return;
+    }
+    $stripe_config = Drupal::service('config.factory')->get('commerce_stripe.settings');
+    $link_payments = $stripe_config->get('link_payments_remote_id') ?? FALSE;
+    if (!$link_payments) {
+      return;
+    }
+    /** @var \Drupal\commerce_payment\Entity\PaymentInterface $payment */
+    $payment = $variables['row']->_entity;
+    $plugin = $payment->getPaymentGateway()?->getPlugin();
+    if (StripeHelper::isStripeGateway($plugin)) {
+      $redirect_url = $payment->getPaymentGatewayMode() === 'test' ? 'test/payments' : 'payments';
+      $variables['output'] = Link::fromTextAndUrl(
+        $payment->getRemoteId(),
+        Url::fromUri(
+          "https://dashboard.stripe.com/login?redirect=$redirect_url/" . $payment->getRemoteId(),
+          ['attributes' => ['target' => '_blank']]
+        )
+      );
+    }
+  }
+}
+
+/**
+ * Implements hook_entity_operation().
+ */
+function commerce_stripe_entity_operation(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL) {
+  $operations = [];
+  if (!$entity instanceof PaymentGatewayInterface ||
+    !StripeHelper::isStripeGateway($entity->getPlugin())) {
+    return $operations;
+  }
+  $configuration = $entity->getPluginConfiguration();
+  // Only add the "Connect with Stripe" and "Disconnect from Stripe" operation
+  // links if the Authentication method is set to Stripe connect.
+  if (empty($configuration['authentication_method']) ||
+    $configuration['authentication_method'] !== 'stripe_connect') {
+    return $operations;
+  }
+  $is_test_key = str_starts_with($configuration['publishable_key'] ?? '', 'pk_test_');
+  $gateway_mode = $entity->getPlugin()->getMode();
+  // Adds the "Connect with Stripe" operation if the access token isn't set
+  // or if the publishable key doesn't match the configured mode.
+  $key_match_mode = ($is_test_key && $gateway_mode === 'test') || (!$is_test_key && $gateway_mode === 'live');
+  if (empty($configuration['access_token']) || !$key_match_mode) {
+    $url = Url::fromRoute('commerce_stripe.connect.oauth_connect_form', [
+      'commerce_payment_gateway' => $entity->id(),
+    ]);
+    $access = $url->access(NULL, TRUE);
+    $cacheability?->addCacheableDependency($access);
+    if ($access->isAllowed()) {
+      $operations['stripe_connect'] = [
+        'title' => t('Connect with Stripe'),
+        'url' => $url,
+        'weight' => -100,
+      ];
+    }
+  }
+  else {
+    $oauth_disconnect = Url::fromRoute('commerce_stripe.connect.oauth_disconnect_form', [
+      'commerce_payment_gateway' => $entity->id(),
+    ], ['absolute' => TRUE]);
+    $access = $oauth_disconnect->access(NULL, TRUE);
+    $cacheability?->addCacheableDependency($access);
+    if ($access->isAllowed()) {
+      $operations['stripe_disconnect'] = [
+        'title' => t('Disconnect from Stripe'),
+        'url' => $oauth_disconnect,
+        'weight' => 50,
+      ];
+    }
+  }
+
+  return $operations;
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function commerce_stripe_form_views_form_commerce_cart_form_default_alter(&$form, FormStateInterface $form_state, $form_id) {
+  /** @var \Drupal\views\ViewExecutable $view */
+  $view = reset($form_state->getBuildInfo()['args']);
+  // Only add the Express Checkout buttons if the cart form view has
+  // order items.
+  if (empty($view->result)) {
+    return;
+  }
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $order_id = $view->args[0];
+  /** @var \Drupal\commerce_order\Entity\OrderInterface $order */
+  $order = $entity_type_manager->getStorage('commerce_order')->load($order_id);
+
+  // Skip injecting the Express Checkout buttons if the order total is zero or
+  // negative.
+  if (!$order->getTotalPrice() || !$order->getTotalPrice()->isPositive()) {
+    return;
+  }
+
+  /** @var \Drupal\commerce_payment\PaymentGatewayStorageInterface $payment_gateway_storage */
+  $payment_gateway_storage = $entity_type_manager->getStorage('commerce_payment_gateway');
+  // Load the payment gateways. This fires an event for filtering the
+  // available gateways, and then evaluates conditions on all remaining ones.
+  $payment_gateways = $payment_gateway_storage->loadMultipleForOrder($order);
+  // Can't proceed without any payment gateways.
+  if (empty($payment_gateways)) {
+    return;
+  }
+  foreach ($payment_gateways as $payment_gateway) {
+    $payment_gateway_plugin = $payment_gateway->getPlugin();
+    if (!$payment_gateway_plugin instanceof StripePaymentElementInterface) {
+      continue;
+    }
+    $express_checkout_config = $payment_gateway_plugin->getExpressCheckout();
+    // We only inject the Express Checkout buttons on the cart page if the
+    // "enable_on_cart" setting is TRUE.
+    if (empty($express_checkout_config) || !$express_checkout_config['enable_on_cart']) {
+      continue;
+    }
+    /** @var \Drupal\commerce_stripe\ExpressCheckoutButtonsBuilderInterface $builder */
+    $builder = \Drupal::service('commerce_stripe.express_checkout_buttons_builder');
+    $form['stripe_express_checkout_buttons'] = $builder->build($order, $payment_gateway);
+    break;
+  }
+}

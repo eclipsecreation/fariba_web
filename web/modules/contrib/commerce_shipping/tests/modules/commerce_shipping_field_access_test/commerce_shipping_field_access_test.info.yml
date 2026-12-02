@@ -1,0 +1,11 @@
+name: Commerce Shipping Field Access Test
+type: module
+description: Adds a restricted shipment field, as other modules do.
+package: Testing
+dependencies:
+  - commerce_shipping:commerce_shipping
+
+# Information added by Drupal.org packaging script on 2026-11-02
+version: '3.0.7'
+project: 'commerce_shipping'
+datestamp: 1793631910
