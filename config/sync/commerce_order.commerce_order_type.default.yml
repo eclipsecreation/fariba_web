@@ -13,7 +13,7 @@ third_party_settings:
 _core:
   default_config_hash: jn2Hj-04qG6O3dTtK8EaBB13jVPplONDb9L0Fat-0pI
 id: default
-label: Default
+label: 'Par défaut'
 traits: {  }
 locked: false
 workflow: order_default

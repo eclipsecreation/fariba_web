@@ -34,7 +34,7 @@ display:
           entity_type: null
           entity_field: title
           plugin_id: field
-          label: Title
+          label: Titre
           exclude: false
           alter:
             alter_text: false
@@ -294,7 +294,7 @@ display:
           entity_type: commerce_shipment
           entity_field: state
           plugin_id: field
-          label: State
+          label: État
           exclude: false
           alter:
             alter_text: false
@@ -359,7 +359,7 @@ display:
           admin_label: ''
           entity_type: commerce_shipment
           plugin_id: entity_operations
-          label: 'Operations links'
+          label: "Liens d'actions"
           exclude: false
           alter:
             alter_text: false
@@ -409,10 +409,10 @@ display:
       exposed_form:
         type: basic
         options:
-          submit_button: Apply
+          submit_button: Appliquer
           reset_button: false
-          reset_button_label: Reset
-          exposed_sorts_label: 'Sort by'
+          reset_button_label: Réinitialiser
+          exposed_sorts_label: 'Trier par'
           expose_sort_order: true
           sort_asc_label: Asc
           sort_desc_label: Desc
@@ -465,7 +465,7 @@ display:
           exception:
             value: all
             title_enable: false
-            title: All
+            title: Tout
           title_enable: false
           title: ''
           default_argument_type: fixed

@@ -5,7 +5,7 @@ dependencies: {  }
 _core:
   default_config_hash: hqMH9C7kamyh9ei_oI1WgbF9blY8Fy9J9zXuu0XHFpU
 id: default
-label: Default
+label: 'Par défaut'
 traits: {  }
 profileType: customer
 sendConfirmation: false

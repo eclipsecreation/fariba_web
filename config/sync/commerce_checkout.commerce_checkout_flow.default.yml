@@ -4,7 +4,7 @@ status: true
 dependencies: {  }
 _core:
   default_config_hash: 50QUbDL5hfMj6JF3n2JcOsPZtzq8PyU9UR0iXIpVThA
-label: Default
+label: 'Par défaut'
 id: default
 plugin: multistep_default
 configuration:
