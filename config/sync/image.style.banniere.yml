@@ -1,0 +1,15 @@
+uuid: 08c98501-994b-4e9d-8db6-be3d5de2b069
+langcode: en
+status: true
+dependencies: {  }
+name: banniere
+label: Banniere
+effects:
+  c598da05-f34e-41a3-8b9e-f622af6fbe91:
+    uuid: c598da05-f34e-41a3-8b9e-f622af6fbe91
+    id: image_scale_and_crop
+    weight: 1
+    data:
+      width: 800
+      height: 450
+      anchor: center-center

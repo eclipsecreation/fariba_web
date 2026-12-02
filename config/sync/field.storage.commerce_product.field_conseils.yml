@@ -1,0 +1,19 @@
+uuid: 4ddd23a6-f126-4d8b-aa65-6db1524f5678
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product.field_conseils
+field_name: field_conseils
+entity_type: commerce_product
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,10 @@
+uuid: 2c7fcbda-249d-41d6-af06-64e98f39485f
+langcode: en
+status: true
+dependencies: {  }
+id: page_citation
+label: Citation
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

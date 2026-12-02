@@ -1,0 +1,24 @@
+uuid: 6e540875-7bc6-4fc6-bf7c-d5283682a56d
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.alimentaire
+    - field.storage.commerce_product.field_categorie
+    - taxonomy.vocabulary.categories_produits
+id: commerce_product.alimentaire.field_categorie
+field_name: field_categorie
+entity_type: commerce_product
+bundle: alimentaire
+label: Catégorie
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categories_produits: categories_produits
+field_type: entity_reference

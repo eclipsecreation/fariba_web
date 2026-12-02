@@ -1,0 +1,21 @@
+uuid: fd7cc400-e61d-41b4-ba2e-037f6d0c77bc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte_complet
+    - paragraphs.paragraphs_type.page_article
+id: paragraph.page_article.field_texte_complet
+field_name: field_texte_complet
+entity_type: paragraph
+bundle: page_article
+label: 'Inclure le texte complet'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: Activé
+  off_label: Désactivé
+field_type: boolean

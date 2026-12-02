@@ -1,0 +1,19 @@
+uuid: b259a5d5-9f83-4dce-a59e-b8fc0f8f3c25
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.alimentaire
+    - field.storage.commerce_product.field_origine
+id: commerce_product.alimentaire.field_origine
+field_name: field_origine
+entity_type: commerce_product
+bundle: alimentaire
+label: 'Origine / provenance'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,19 @@
+uuid: a4ee7a00-437e-4c02-a105-b4880b227398
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_order.commerce_order_type.default
+    - field.storage.commerce_order.field_point_relais
+id: commerce_order.default.field_point_relais
+field_name: field_point_relais
+entity_type: commerce_order
+bundle: default
+label: 'Point relais choisi'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

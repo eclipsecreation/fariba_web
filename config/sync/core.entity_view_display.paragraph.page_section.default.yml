@@ -1,0 +1,68 @@
+uuid: aa087472-eb75-4642-bf24-b31609223e20
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_section.field_categorie
+    - field.field.paragraph.page_section.field_image
+    - field.field.paragraph.page_section.field_lien
+    - field.field.paragraph.page_section.field_texte
+    - field.field.paragraph.page_section.field_titre
+    - image.style.banniere
+    - paragraphs.paragraphs_type.page_section
+  module:
+    - image
+    - link
+    - text
+id: paragraph.page_section.default
+targetEntityType: paragraph
+bundle: page_section
+mode: default
+content:
+  field_categorie:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_image:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: banniere
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_lien:
+    type: link
+    label: hidden
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_texte:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_titre:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

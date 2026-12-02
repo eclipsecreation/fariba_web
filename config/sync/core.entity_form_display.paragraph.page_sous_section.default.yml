@@ -1,0 +1,55 @@
+uuid: 957066ab-c673-44af-92a9-4125b182935f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_sous_section.field_image
+    - field.field.paragraph.page_sous_section.field_lien
+    - field.field.paragraph.page_sous_section.field_texte
+    - field.field.paragraph.page_sous_section.field_titre
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.page_sous_section
+  module:
+    - image
+    - link
+    - text
+id: paragraph.page_sous_section.default
+targetEntityType: paragraph
+bundle: page_sous_section
+mode: default
+content:
+  field_image:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_lien:
+    type: link_default
+    weight: 4
+    region: content
+    settings:
+      placeholder_url: ''
+      placeholder_title: ''
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: -2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

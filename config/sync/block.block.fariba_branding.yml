@@ -1,0 +1,25 @@
+uuid: 9cb44a44-8a02-4d81-8de0-e3e80a6cc32a
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fariba
+_core:
+  default_config_hash: G961S6YdQlzBHGCFIVEMZS2T76Tm0B_RUZEHX7-gcLU
+id: fariba_branding
+theme: fariba
+region: nav_branding
+weight: -6
+provider: null
+plugin: system_branding_block
+settings:
+  id: system_branding_block
+  label: 'Site branding'
+  label_display: '0'
+  provider: system
+  use_site_logo: true
+  use_site_name: false
+  use_site_slogan: false
+visibility: {  }

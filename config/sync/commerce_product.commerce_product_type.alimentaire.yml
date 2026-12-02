@@ -1,0 +1,13 @@
+uuid: 10a7938c-1823-476c-be6b-8829da7098ca
+langcode: en
+status: true
+dependencies: {  }
+id: alimentaire
+label: 'Produit alimentaire'
+traits: {  }
+locked: false
+description: 'Produit de la boutique (épicerie, confiserie…)'
+variationTypes:
+  - alimentaire
+multipleVariations: true
+injectVariationFields: true

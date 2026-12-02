@@ -1,0 +1,22 @@
+uuid: 0287eb7b-d2c8-42bc-8ede-eca9428f3093
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fariba
+_core:
+  default_config_hash: qIVK2vhUcCZJ4l9v4yakoqkVEQX7k0uqtK0o7xIxSm0
+id: fariba_messages
+theme: fariba
+region: content
+weight: -7
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: Messages
+  label_display: '0'
+  provider: system
+visibility: {  }

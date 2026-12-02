@@ -1,0 +1,22 @@
+uuid: e51b2fcd-cfdb-4f63-a142-c2019664e160
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fariba
+_core:
+  default_config_hash: 8KZ_BMLiuedyWa6VwCiT-86UNMnNHgND4Awy-oxmy9k
+id: fariba_content
+theme: fariba
+region: content
+weight: -1
+provider: null
+plugin: system_main_block
+settings:
+  id: system_main_block
+  label: 'Main page content'
+  label_display: '0'
+  provider: system
+visibility: {  }

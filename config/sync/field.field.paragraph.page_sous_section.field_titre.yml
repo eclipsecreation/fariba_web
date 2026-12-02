@@ -1,0 +1,19 @@
+uuid: fc6b5586-75fc-4bc2-b298-c2027cf15b97
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.page_sous_section
+id: paragraph.page_sous_section.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: page_sous_section
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

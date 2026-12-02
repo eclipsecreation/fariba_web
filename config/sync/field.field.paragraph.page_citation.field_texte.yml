@@ -1,0 +1,22 @@
+uuid: 42305596-92e8-4b8b-9d94-02a3d20997ed
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.page_citation
+  module:
+    - text
+id: paragraph.page_citation.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: page_citation
+label: Texte
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

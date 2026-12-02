@@ -1,0 +1,11 @@
+uuid: 33708899-0232-481d-acf4-92998aeb9de0
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: node.page_article
+label: 'Article mis en avant'
+description: ''
+targetEntityType: node
+cache: true

@@ -1,0 +1,28 @@
+uuid: 0152f48a-8afb-47f9-9ef2-522c16e27d0b
+langcode: en
+status: true
+dependencies: {  }
+id: tva_dom
+label: 'TVA (Martinique / Guadeloupe)'
+plugin: custom
+configuration:
+  display_inclusive: true
+  display_tax_rate_in_label: true
+  display_label: vat
+  round: true
+  rates:
+    -
+      id: normal
+      label: 'Taux normal (8,5 %)'
+      percentage: '0.085'
+    -
+      id: reduit
+      label: 'Taux réduit (2,1 %)'
+      percentage: '0.021'
+  territories:
+    -
+      country_code: MQ
+    -
+      country_code: GP
+conditions: {  }
+conditionOperator: AND

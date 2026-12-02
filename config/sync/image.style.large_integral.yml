@@ -1,0 +1,21 @@
+uuid: 05ea7faf-e3cb-493e-a91c-60af7a64e8d0
+langcode: en
+status: true
+dependencies: {  }
+name: large_integral
+label: 'Large intégral'
+effects:
+  5968f148-ecd9-45ba-a45f-c74c82434838:
+    uuid: 5968f148-ecd9-45ba-a45f-c74c82434838
+    id: image_scale
+    weight: 1
+    data:
+      width: 1200
+      height: null
+      upscale: true
+  e98ea1d6-ee25-4c85-a006-0635d27309d9:
+    uuid: e98ea1d6-ee25-4c85-a006-0635d27309d9
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

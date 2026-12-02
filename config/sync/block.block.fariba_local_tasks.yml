@@ -1,0 +1,22 @@
+uuid: 3add607a-7c17-4dbb-884f-15ddc5e82c43
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fariba
+_core:
+  default_config_hash: 6fF2DJQfve2FhzYKpo6AGad1EADQDCNy14dF_u1e1q0
+id: fariba_local_tasks
+theme: fariba
+region: content
+weight: -4
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Tabs
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }

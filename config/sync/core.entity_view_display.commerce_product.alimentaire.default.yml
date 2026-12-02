@@ -1,0 +1,101 @@
+uuid: 2ed09da6-bb1a-4a8e-a73a-c68938e5b4c3
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.alimentaire
+    - field.field.commerce_product.alimentaire.body
+    - field.field.commerce_product.alimentaire.field_allergenes
+    - field.field.commerce_product.alimentaire.field_categorie
+    - field.field.commerce_product.alimentaire.field_conseils
+    - field.field.commerce_product.alimentaire.field_images
+    - field.field.commerce_product.alimentaire.field_ingredients
+    - field.field.commerce_product.alimentaire.field_labels
+    - field.field.commerce_product.alimentaire.field_origine
+    - field.field.commerce_product.alimentaire.field_taux_tva
+  module:
+    - commerce_product
+    - image
+    - text
+id: commerce_product.alimentaire.default
+targetEntityType: commerce_product
+bundle: alimentaire
+mode: default
+content:
+  body:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_allergenes:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_categorie:
+    type: entity_reference_label
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_conseils:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_images:
+    type: image
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_ingredients:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_labels:
+    type: entity_reference_label
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_origine:
+    type: string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -5
+    region: content
+  variations:
+    type: commerce_add_to_cart
+    label: above
+    settings:
+      combine: true
+    third_party_settings: {  }
+    weight: 10
+    region: content
+hidden:
+  created: true
+  field_taux_tva: true
+  stores: true
+  uid: true

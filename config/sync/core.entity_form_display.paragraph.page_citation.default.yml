@@ -1,0 +1,52 @@
+uuid: 433a3262-5457-46f4-9da5-9ebcd2f37500
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_citation.field_auteur_citation
+    - field.field.paragraph.page_citation.field_categorie
+    - field.field.paragraph.page_citation.field_image
+    - field.field.paragraph.page_citation.field_texte
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.page_citation
+  module:
+    - image
+    - text
+id: paragraph.page_citation.default
+targetEntityType: paragraph
+bundle: page_citation
+mode: default
+content:
+  field_auteur_citation:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_categorie:
+    type: options_select
+    weight: -1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 1
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_texte:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

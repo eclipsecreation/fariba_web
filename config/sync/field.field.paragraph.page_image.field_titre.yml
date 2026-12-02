@@ -1,0 +1,19 @@
+uuid: 85970207-42e6-49b7-b45e-5d22280f1b15
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_titre
+    - paragraphs.paragraphs_type.page_image
+id: paragraph.page_image.field_titre
+field_name: field_titre
+entity_type: paragraph
+bundle: page_image
+label: Titre
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

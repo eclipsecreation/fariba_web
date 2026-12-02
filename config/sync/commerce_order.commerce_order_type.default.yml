@@ -1,0 +1,26 @@
+uuid: d3243d5b-d0a3-4fa4-9a5f-4b3d61911066
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_checkout
+    - commerce_shipping
+third_party_settings:
+  commerce_shipping:
+    shipment_type: default
+  commerce_checkout:
+    checkout_flow: shipping
+_core:
+  default_config_hash: jn2Hj-04qG6O3dTtK8EaBB13jVPplONDb9L0Fat-0pI
+id: default
+label: Default
+traits: {  }
+locked: false
+workflow: order_default
+showOrderEditLinks: false
+numberPattern: order_default
+refresh_mode: customer
+refresh_frequency: 300
+sendReceipt: true
+receiptBcc: ''
+receiptSubject: ''

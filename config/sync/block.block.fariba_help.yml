@@ -1,0 +1,22 @@
+uuid: 8437f872-7d14-4a58-9a06-aa54ceae56b7
+langcode: en
+status: true
+dependencies:
+  module:
+    - help
+  theme:
+    - fariba
+_core:
+  default_config_hash: S7gRXGnOsCfzgQxkhgsZ_7cyat5M5Nlr3Fbk_wwfRjk
+id: fariba_help
+theme: fariba
+region: content
+weight: -3
+provider: null
+plugin: help_block
+settings:
+  id: help_block
+  label: Help
+  label_display: '0'
+  provider: help
+visibility: {  }

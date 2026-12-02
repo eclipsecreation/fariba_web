@@ -1,0 +1,24 @@
+uuid: 480f08f1-0c60-415e-b71d-8c18712450f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.alimentaire
+    - field.storage.commerce_product.field_labels
+    - taxonomy.vocabulary.labels_produits
+id: commerce_product.alimentaire.field_labels
+field_name: field_labels
+entity_type: commerce_product
+bundle: alimentaire
+label: Labels
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      labels_produits: labels_produits
+field_type: entity_reference

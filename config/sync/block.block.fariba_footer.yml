@@ -1,0 +1,27 @@
+uuid: 68453697-9a60-4221-a7b9-1052408973fb
+langcode: en
+status: true
+dependencies:
+  config:
+    - system.menu.footer
+  module:
+    - system
+  theme:
+    - fariba
+_core:
+  default_config_hash: 3w7J1c-s13ryWJVejo7XA8Gg8fiWzF9AMH-UigPubaM
+id: fariba_footer
+theme: fariba
+region: footer
+weight: -6
+provider: null
+plugin: 'system_menu_block:footer'
+settings:
+  id: 'system_menu_block:footer'
+  label: Footer
+  label_display: '0'
+  provider: system
+  level: 1
+  depth: 0
+  expand_all_items: false
+visibility: {  }

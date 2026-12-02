@@ -1,0 +1,33 @@
+uuid: 7683d255-3fda-476c-b933-bed247271cad
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_article.field_article
+    - field.field.paragraph.page_article.field_texte_complet
+    - paragraphs.paragraphs_type.page_article
+id: paragraph.page_article.default
+targetEntityType: paragraph
+bundle: page_article
+mode: default
+content:
+  field_article:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_texte_complet:
+    type: boolean_checkbox
+    weight: 1
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

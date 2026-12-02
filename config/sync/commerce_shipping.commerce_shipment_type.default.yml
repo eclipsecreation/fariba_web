@@ -1,0 +1,12 @@
+uuid: 02233fd0-85e8-468f-8945-a69538e690ad
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: hqMH9C7kamyh9ei_oI1WgbF9blY8Fy9J9zXuu0XHFpU
+id: default
+label: Default
+profileType: customer
+traits: {  }
+sendConfirmation: false
+confirmationBcc: null

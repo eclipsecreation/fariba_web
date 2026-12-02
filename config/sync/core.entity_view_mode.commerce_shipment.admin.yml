@@ -1,0 +1,13 @@
+uuid: b7587e46-d879-46ca-9221-d5e9965a9ea2
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_shipping
+_core:
+  default_config_hash: DoNSiUz1rufPdYbjKXEmhAw-nPFlYPGUUieIMr0tDVw
+id: commerce_shipment.admin
+label: Admin
+description: ''
+targetEntityType: commerce_shipment
+cache: true

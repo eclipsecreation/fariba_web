@@ -1,0 +1,24 @@
+uuid: b262bcc7-d654-4952-89f8-1614052045c0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_article.field_article
+    - field.field.paragraph.page_article.field_texte_complet
+    - paragraphs.paragraphs_type.page_article
+id: paragraph.page_article.default
+targetEntityType: paragraph
+bundle: page_article
+mode: default
+content:
+  field_article:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: page_article
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_texte_complet: true

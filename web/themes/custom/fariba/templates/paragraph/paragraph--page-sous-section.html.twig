@@ -4,16 +4,14 @@
  * Paragraphe Sous-section (repris de politikopeyi, adapté Fariba).
  */
 #}
-<section{{ attributes.addClass('fariba-subsection') }}>
+{% set has_image = content.field_image and not paragraph.field_image.isEmpty %}
+<section{{ attributes.addClass('fariba-subsection', has_image ? 'fariba-subsection--with-image' : '') }}>
+  {% if has_image %}
+    <div class="fariba-subsection__media">{{ content.field_image }}</div>
+  {% endif %}
   <div class="fariba-section__body">
     {% if content.field_titre and not paragraph.field_titre.isEmpty %}
       <h2 class="fariba-subsection__title">{{ content.field_titre }}</h2>
-    {% endif %}
-    {% if content.field_image and not paragraph.field_image.isEmpty %}
-      <div class="fariba-subsection__media">{{ content.field_image }}</div>
-    {% endif %}
-    {% if content.field_audio and not paragraph.field_audio.isEmpty %}
-      <div class="fariba-section__audio">{{ content.field_audio }}</div>
     {% endif %}
     {% if content.field_texte and not paragraph.field_texte.isEmpty %}
       <div class="fariba-section__text">{{ content.field_texte }}</div>

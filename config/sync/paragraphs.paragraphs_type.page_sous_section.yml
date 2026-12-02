@@ -1,0 +1,10 @@
+uuid: b26cd25a-3d0e-4afd-852d-92685f382ccd
+langcode: en
+status: true
+dependencies: {  }
+id: page_sous_section
+label: Sous-section
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

@@ -1,0 +1,18 @@
+uuid: 9e2c0dba-fd85-40b1-88c7-c2caa161384f
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+id: paragraph.field_texte_complet
+field_name: field_texte_complet
+entity_type: paragraph
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

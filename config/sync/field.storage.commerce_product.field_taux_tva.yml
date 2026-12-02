@@ -1,0 +1,27 @@
+uuid: f8ca1b2c-66f0-4b46-a1ce-a1e1d8d98466
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - options
+id: commerce_product.field_taux_tva
+field_name: field_taux_tva
+entity_type: commerce_product
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: reduit
+      label: 'Taux réduit (2,1 %)'
+    -
+      value: normal
+      label: 'Taux normal (8,5 %)'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

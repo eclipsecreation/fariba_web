@@ -1,0 +1,22 @@
+uuid: ab3af7de-851e-468b-94f6-83c69bf9ac4d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_texte
+    - paragraphs.paragraphs_type.page_sous_section
+  module:
+    - text
+id: paragraph.page_sous_section.field_texte
+field_name: field_texte
+entity_type: paragraph
+bundle: page_sous_section
+label: Texte
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

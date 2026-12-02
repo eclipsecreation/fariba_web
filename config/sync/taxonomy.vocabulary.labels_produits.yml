@@ -1,0 +1,9 @@
+uuid: b412c866-d083-415f-9567-3400e4952e40
+langcode: en
+status: true
+dependencies: {  }
+name: Labels
+vid: labels_produits
+description: null
+weight: 0
+new_revision: false

@@ -1,0 +1,23 @@
+uuid: 915c941c-ca40-4065-90a7-1f8be8506200
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lien
+    - paragraphs.paragraphs_type.page_section
+  module:
+    - link
+id: paragraph.page_section.field_lien
+field_name: field_lien
+entity_type: paragraph
+bundle: page_section
+label: 'Lien externe'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -1,0 +1,22 @@
+uuid: 00a9202f-6fdc-4b87-88bf-12b405f349b3
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fariba
+_core:
+  default_config_hash: '-6UCEqCdYCltq8hacYeWKkm55L44CUpBerv3-yOyk_Q'
+id: fariba_breadcrumbs
+theme: fariba
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

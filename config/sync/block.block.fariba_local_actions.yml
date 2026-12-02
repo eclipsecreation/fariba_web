@@ -1,0 +1,20 @@
+uuid: 94a814ac-5db9-40c7-a723-196d012c6bec
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fariba
+_core:
+  default_config_hash: Sn4-Z1lnYCGNO8foIKLNAQR5IFeHs0WmWKhkIEnukkg
+id: fariba_local_actions
+theme: fariba
+region: content
+weight: -2
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: 'Primary admin actions'
+  label_display: '0'
+  provider: core
+visibility: {  }

@@ -1,0 +1,26 @@
+uuid: 4d15c777-11db-4d6b-9e49-2f429dcc4236
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_sous_sections
+    - paragraphs.paragraphs_type.page_section_multiple
+    - paragraphs.paragraphs_type.page_sous_section
+  module:
+    - entity_reference_revisions
+id: paragraph.page_section_multiple.field_sous_sections
+field_name: field_sous_sections
+entity_type: paragraph
+bundle: page_section_multiple
+label: Sous-sections
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:paragraph'
+  handler_settings:
+    target_bundles:
+      page_sous_section: page_sous_section
+field_type: entity_reference_revisions

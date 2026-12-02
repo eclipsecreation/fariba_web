@@ -1,0 +1,10 @@
+uuid: e1fa8a5b-5e75-4e10-821d-5cf6b0029de2
+langcode: en
+status: true
+dependencies: {  }
+id: page_section_multiple
+label: 'Section multiple'
+icon_uuid: null
+icon_default: null
+description: null
+behavior_plugins: {  }

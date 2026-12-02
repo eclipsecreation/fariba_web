@@ -1,0 +1,19 @@
+uuid: 01d42f34-18c2-4018-a288-5fc36874757a
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_order
+id: commerce_order.field_point_relais
+field_name: field_point_relais
+entity_type: commerce_order
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

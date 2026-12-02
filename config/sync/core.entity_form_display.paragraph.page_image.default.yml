@@ -1,0 +1,42 @@
+uuid: b4d0ff6e-d7c9-438e-a43f-17ec9e1fd355
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.page_image.field_categorie
+    - field.field.paragraph.page_image.field_image
+    - field.field.paragraph.page_image.field_titre
+    - image.style.thumbnail
+    - paragraphs.paragraphs_type.page_image
+  module:
+    - image
+id: paragraph.page_image.default
+targetEntityType: paragraph
+bundle: page_image
+mode: default
+content:
+  field_categorie:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_image:
+    type: image_image
+    weight: 0
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+  field_titre:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

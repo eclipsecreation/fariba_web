@@ -1,0 +1,19 @@
+uuid: e23a976b-ecc8-4127-adf1-dc668456ce2a
+langcode: en
+status: true
+dependencies:
+  module:
+    - commerce_product
+    - text
+id: commerce_product.field_allergenes
+field_name: field_allergenes
+entity_type: commerce_product
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

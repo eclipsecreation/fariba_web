@@ -1,0 +1,24 @@
+uuid: b526a5ca-d3a3-4005-bb12-008125043548
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_categorie
+    - paragraphs.paragraphs_type.page_section_multiple
+    - taxonomy.vocabulary.categorie_article
+id: paragraph.page_section_multiple.field_categorie
+field_name: field_categorie
+entity_type: paragraph
+bundle: page_section_multiple
+label: Catégorie
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_article: categorie_article
+field_type: entity_reference

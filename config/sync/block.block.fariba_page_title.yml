@@ -1,0 +1,20 @@
+uuid: c65ac3d3-fba9-4108-833f-3e0e6205c6b9
+langcode: en
+status: true
+dependencies:
+  theme:
+    - fariba
+_core:
+  default_config_hash: '-ue3gw6TK3PCkmkjrrFhhp2w9GlfvY_tG6qZaxR6R5c'
+id: fariba_page_title
+theme: fariba
+region: content
+weight: -6
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Page title'
+  label_display: '0'
+  provider: core
+visibility: {  }

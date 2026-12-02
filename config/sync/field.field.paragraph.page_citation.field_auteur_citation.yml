@@ -1,0 +1,19 @@
+uuid: f3021934-b2c4-4145-a6f5-e5294fa1cef0
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_auteur_citation
+    - paragraphs.paragraphs_type.page_citation
+id: paragraph.page_citation.field_auteur_citation
+field_name: field_auteur_citation
+entity_type: paragraph
+bundle: page_citation
+label: Auteur
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

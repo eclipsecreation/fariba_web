@@ -1,0 +1,24 @@
+uuid: 7272288e-5810-46d7-b3aa-e86765ec2de2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_article
+    - node.type.article
+    - paragraphs.paragraphs_type.page_article
+id: paragraph.page_article.field_article
+field_name: field_article
+entity_type: paragraph
+bundle: page_article
+label: Article
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      article: article
+field_type: entity_reference

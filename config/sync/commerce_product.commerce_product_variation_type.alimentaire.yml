@@ -1,0 +1,11 @@
+uuid: 00c970bf-4513-4d49-abed-ee1715af6b92
+langcode: en
+status: true
+dependencies: {  }
+id: alimentaire
+label: Alimentaire
+traits:
+  - purchasable_entity_shippable
+locked: false
+orderItemType: default
+generateTitle: true
