@@ -1,0 +1,81 @@
+uuid: a4728876-6b2a-450f-a7f0-17470a1c1825
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_variation_type.alimentaire
+    - core.entity_view_mode.commerce_product_variation.summary
+    - field.field.commerce_product_variation.alimentaire.weight
+  module:
+    - blazy
+    - commerce_price
+    - ds
+third_party_settings:
+  ds:
+    layout:
+      id: ds_1col
+      library: null
+      disable_css: false
+      entity_classes: all_classes
+      settings:
+        label: ''
+        classes:
+          layout_class: {  }
+        wrappers:
+          ds_content: div
+        outer_wrapper: div
+        attributes: ''
+        link_attribute: ''
+        link_custom: ''
+    regions:
+      ds_content:
+        - title
+        - list_price
+        - price
+        - product_id
+id: commerce_product_variation.alimentaire.summary
+targetEntityType: commerce_product_variation
+bundle: alimentaire
+mode: summary
+content:
+  list_price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 1
+    region: ds_content
+  price:
+    type: commerce_price_default
+    label: above
+    settings:
+      strip_trailing_zeroes: false
+      currency_display: symbol
+    third_party_settings: {  }
+    weight: 2
+    region: ds_content
+  product_id:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: ds_content
+  title:
+    type: blazy_title
+    label: hidden
+    settings:
+      delimiter: '|'
+      tag: small
+      break: false
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: ds_content
+hidden:
+  langcode: true
+  sku: true
+  weight: true
