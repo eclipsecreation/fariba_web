@@ -2,7 +2,10 @@ uuid: 9a030ce5-ffd6-4372-a017-6602c295a34b
 langcode: fr
 status: true
 dependencies:
+  config:
+    - core.entity_view_mode.commerce_product_variation.summary
   module:
+    - blazy
     - commerce_product
     - ds
 id: produits_variations
@@ -11,7 +14,7 @@ module: views
 description: ''
 tag: ''
 base_table: commerce_product_variation_field_data
-base_field: nid
+base_field: variation_id
 display:
   default:
     id: default
@@ -136,9 +139,37 @@ display:
           expose:
             operator: ''
       style:
-        type: default
+        type: blazy
+        options:
+          field_api_classes: false
+          grid: '3'
+          grid_medium: '2'
+          grid_small: '1'
+          style: grid
       row:
         type: 'ds_entity:commerce_product_variation'
+        options:
+          relationship: none
+          view_mode: summary
+          alternating_fieldset:
+            alternating: false
+            allpages: false
+            item_0: default
+            item_1: default
+            item_2: default
+            item_3: default
+            item_4: default
+            item_5: default
+            item_6: default
+            item_7: default
+            item_8: default
+            item_9: default
+          grouping_fieldset:
+            group: false
+          advanced_fieldset:
+            advanced: false
+          delta_fieldset:
+            delta_fields: {  }
       query:
         type: views_query
         options:
@@ -150,6 +181,7 @@ display:
       relationships: {  }
       header: {  }
       footer: {  }
+      display_extenders: {  }
     cache_metadata:
       max-age: -1
       contexts:
