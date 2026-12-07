@@ -1,0 +1,11 @@
+uuid: 59ed3d0c-456f-4221-b850-fcecab4cabca
+langcode: en
+status: true
+dependencies:
+  config:
+    - commerce_product.commerce_product_type.alimentaire
+id: commerce_product.alimentaire
+target_entity_type_id: commerce_product
+target_bundle: alimentaire
+default_langcode: site_default
+language_alterable: false

@@ -11,5 +11,5 @@ locked: false
 description: ''
 variationTypes:
   - default
-multipleVariations: true
+multipleVariations: false
 injectVariationFields: true

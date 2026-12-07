@@ -9,5 +9,5 @@ locked: false
 description: 'Produit de la boutique (épicerie, confiserie…)'
 variationTypes:
   - alimentaire
-multipleVariations: true
+multipleVariations: false
 injectVariationFields: true

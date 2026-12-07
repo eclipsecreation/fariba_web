@@ -7,6 +7,7 @@ dependencies:
     - field.field.commerce_product.default.body
   module:
     - commerce
+    - commerce_product
     - path
     - text
 _core:
@@ -79,5 +80,12 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
-hidden:
-  variations: true
+  variations:
+    type: commerce_product_single_variation
+    weight: 2
+    region: content
+    settings:
+      form_mode: default
+      field_title_text: 'Product information'
+    third_party_settings: {  }
+hidden: {  }
